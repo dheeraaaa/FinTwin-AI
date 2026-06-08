@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+.env
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+
+backend/venv/
+backend/.venv/
+frontend/node_modules/
+backend/fintwin_dev.db
+backend/.env
+frontend/.env
+__pycache__/
