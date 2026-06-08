@@ -1,174 +1,358 @@
-# FinTwin AI
+# FinTwin AI – Personal Finance Digital Twin
 
-FinTwin AI is a FinTech + DeepTech personal finance digital twin platform. It models a user's financial behavior across income, expenses, savings, debt, investments, and goals, then produces financial health scoring, future savings forecasts, what-if simulations, goal planning, and explainable recommendations.
+A full-stack FinTech + DeepTech application that creates a digital twin of a user's financial life. FinTwin AI analyzes income, expenses, savings, debt, goals, and transaction history to generate financial health insights, future savings forecasts, explainable recommendations, and interactive what-if simulations.
 
-No paid APIs are used. The AI layer is intentionally transparent: rule-based explainable scoring plus simple forecasting logic using Pandas and optional Scikit-learn trend modeling.
+---
+
+## Overview
+
+FinTwin AI is designed to help users understand and improve their financial behavior through analytics, forecasting, and simulation. Instead of simply tracking transactions, the platform builds a financial digital twin that models spending patterns, savings habits, debt obligations, and financial goals.
+
+The application combines modern frontend technologies, scalable backend architecture, secure authentication, financial analytics, and interactive visualizations into a complete end-to-end product.
+
+---
 
 ## Features
 
-- JWT signup/login with protected dashboard
-- Financial profile for income, expenses, savings, emergency fund, debt, investments, and goals
-- Transaction management for income, expenses, investments, and loan EMIs
-- Financial health score out of 100 with risk level, metric breakdown, and improvement tips
-- Digital twin dashboard with income/expense/savings trend, category spending, debt overview, goal progress, and recommendations
-- Future savings prediction for 3, 6, and 12 months
-- What-if simulator for car purchase, new loan, higher savings, lower expenses, and increased investments
-- Goal planner with required monthly savings, time remaining, and progress percentage
-- Seed demo user for quick testing
+### Authentication & Security
+
+* JWT Authentication
+* Secure Password Hashing
+* Protected Routes
+* User-specific Data Access
+
+### Financial Profile Management
+
+* Monthly Income Tracking
+* Expense Management
+* Savings Monitoring
+* Emergency Fund Tracking
+* Investment Tracking
+* Debt Management
+
+### Digital Twin Dashboard
+
+* Financial Health Score
+* Income vs Expense Analysis
+* Savings Overview
+* Debt Tracking
+* Category-wise Spending Breakdown
+* Financial Insights Dashboard
+
+### Goal Planning
+
+* Create Financial Goals
+* Set Target Amounts
+* Track Goal Progress
+* Priority-based Goal Management
+
+### Transaction Management
+
+* Add Transactions
+* Delete Transactions
+* Categorize Expenses
+* Track Income and Investments
+* Financial History Analysis
+
+### What-If Simulator
+
+* Simulate Financial Decisions
+* Forecast Future Outcomes
+* Analyze Savings Impact
+* Evaluate Financial Risk
+
+### Explainable AI Recommendations
+
+* Emergency Fund Suggestions
+* Expense Optimization Insights
+* Goal Contribution Guidance
+* Financial Health Improvement Recommendations
+
+---
 
 ## Tech Stack
 
-Frontend:
-- React
-- Vite
-- Tailwind CSS
-- Recharts
+### Frontend
 
-Backend:
-- Python FastAPI
-- SQLAlchemy
-- JWT authentication
+* React.js
+* Vite
+* Tailwind CSS
+* Recharts
+* React Context API
 
-Database:
-- PostgreSQL via Docker Compose for full setup
-- SQLite fallback for quick beginner-friendly local demos
+### Backend
 
-AI/ML:
-- Pandas
-- Scikit-learn linear regression trend when enough transaction history exists
-- Rule-based Explainable AI scoring and recommendations
+* FastAPI
+* Python
+* SQLAlchemy
+* Pydantic
+* JWT Authentication
 
-## Architecture
+### Database
+
+* SQLite (Development)
+* PostgreSQL Ready (Production)
+
+### Development Tools
+
+* Git & GitHub
+* VS Code
+* Swagger UI
+* Docker Compose
+
+---
+
+## System Architecture
+
+![System Architecture](screenshots/FinTwin_arch.png)
+
+---
+
+## Application Screenshots
+
+### Login Page
+
+![Login Page](screenshots/LoginPage.png)
+
+### Dashboard
+
+![Dashboard](screenshots/Dashboard3.png)
+
+### Profile Management
+
+![Profile Management](screenshots/profile.png)
+
+### Transaction Management
+
+![Transaction Management](screenshots/transactions.png)
+
+### Goal Planning
+
+![Goal Planning](screenshots/goals.png)
+
+### What-If Simulator
+
+![What-If Simulator](screenshots/simulator.png)
+
+---
+
+## Project Architecture
 
 ```text
-FinTwin-AI/
-├── backend/
-│   ├── app/
-│   │   ├── api/              # FastAPI routes
-│   │   ├── core/             # config and JWT/password utilities
-│   │   ├── db/               # SQLAlchemy session and seed data
-│   │   ├── ml/               # forecasting logic
-│   │   ├── models/           # database models
-│   │   ├── schemas/          # Pydantic request/response models
-│   │   └── services/         # health score, simulator, recommendations
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── utils/
-│   └── package.json
-├── screenshots/
-└── docker-compose.yml
+User
+  │
+  ▼
+React Frontend (Vite + Tailwind CSS)
+  │
+  ▼
+FastAPI REST APIs
+  │
+  ▼
+JWT Authentication Layer
+  │
+  ▼
+Financial Analytics Engine
+  │
+  ▼
+SQLAlchemy ORM
+  │
+  ▼
+SQLite / PostgreSQL Database
 ```
 
-## Quick Start
+### Frontend Layer
 
-### 1. Start PostgreSQL
+* Authentication Interface
+* Dashboard
+* Profile Management
+* Transactions Module
+* Goals Module
+* What-If Simulator
+* Interactive Charts
 
-```bash
-docker compose up -d postgres
+### Backend Layer
+
+* REST API Services
+* JWT Authentication
+* Financial Analytics Engine
+* Recommendation Engine
+* Forecasting Logic
+* Goal Management Services
+
+### Database Layer
+
+* Users
+* Financial Profiles
+* Transactions
+* Goals
+
+---
+
+## Financial Health Score Logic
+
+The Financial Health Score is calculated using multiple financial indicators:
+
+* Savings Rate
+* Debt Ratio
+* Emergency Fund Coverage
+* Goal Progress
+* Monthly Cash Flow
+
+Based on the score, users are categorized into:
+
+* Low Risk
+* Medium Risk
+* High Risk
+
+The score helps users understand their overall financial wellness and identify areas for improvement.
+
+---
+
+## API Endpoints
+
+### Authentication
+
+* POST `/api/auth/signup`
+* POST `/api/auth/login`
+
+### Financial Profile
+
+* GET `/api/profile`
+* PUT `/api/profile`
+
+### Transactions
+
+* GET `/api/transactions`
+* POST `/api/transactions`
+* DELETE `/api/transactions/{id}`
+
+### Goals
+
+* GET `/api/goals`
+* POST `/api/goals`
+* DELETE `/api/goals/{id}`
+
+### Analytics
+
+* GET `/api/analytics/dashboard`
+* GET `/api/analytics/health-score`
+* GET `/api/analytics/forecast`
+* GET `/api/analytics/recommendations`
+* POST `/api/analytics/what-if`
+
+---
+
+## Demo Credentials
+
+```text
+Email: dheera@fintwin.ai
+Password: dheera@123
 ```
 
-If you do not have Docker ready, the backend also works with the default SQLite fallback for local demo mode.
+---
 
-### 2. Run Backend
+## Local Setup
+
+### Backend Setup
 
 ```bash
 cd backend
-python3 -m venv .venv
-source .venv/bin/activate
+
+python -m venv venv
+
+source venv/bin/activate
+
 pip install -r requirements.txt
-cp .env.example .env
+
 uvicorn app.main:app --reload
 ```
 
-Backend runs at:
+Backend URL:
 
-- API: `http://localhost:8000`
-- Swagger docs: `http://localhost:8000/docs`
+```text
+http://127.0.0.1:8000
+```
 
-Demo login:
+Swagger Documentation:
 
-- Email: `demo@fintwin.ai`
-- Password: `password123`
+```text
+http://127.0.0.1:8000/docs
+```
 
-### 3. Run Frontend
+### Frontend Setup
 
 ```bash
 cd frontend
+
 npm install
-cp .env.example .env
+
 npm run dev
 ```
 
-Frontend runs at `http://localhost:5173`.
-
-## API Documentation
-
-Authentication:
-- `POST /api/auth/signup`
-- `POST /api/auth/login`
-
-Financial profile:
-- `GET /api/profile`
-- `PUT /api/profile`
-
-Transactions:
-- `GET /api/transactions`
-- `POST /api/transactions`
-- `DELETE /api/transactions/{transaction_id}`
-
-Goals:
-- `GET /api/goals`
-- `POST /api/goals`
-- `DELETE /api/goals/{goal_id}`
-
-Analytics:
-- `GET /api/analytics/dashboard`
-- `GET /api/analytics/health-score`
-- `GET /api/analytics/forecast`
-- `GET /api/analytics/recommendations`
-- `POST /api/analytics/what-if`
-
-## Financial Health Score
-
-The health score is calculated out of 100 using weighted components:
-
-- Savings rate: 25 points
-- Debt-to-income ratio: 20 points
-- Emergency fund coverage: 20 points
-- Expense ratio: 20 points
-- Investment rate: 15 points
-
-Each recommendation includes an explanation so the project feels like an explainable AI system instead of a black-box expense tracker.
-
-## Forecasting Logic
-
-FinTwin groups transaction history by month and computes monthly savings:
+Frontend URL:
 
 ```text
-monthly savings = income - expenses - investments
+http://localhost:5173
 ```
 
-If there are at least three months of history, the backend attempts a simple Scikit-learn linear regression trend. Otherwise, it falls back to average monthly cash flow. This keeps the model understandable and easy to defend in interviews.
+---
 
-## Screenshots
+## Project Highlights
 
-The `screenshots/` folder contains placeholders. After running locally, add:
+* Full-Stack FinTech Application
+* JWT Authentication
+* Financial Health Scoring System
+* Interactive Analytics Dashboard
+* Goal Planning & Tracking
+* What-If Financial Simulator
+* Explainable AI Recommendations
+* REST API Architecture
+* Production-Ready Backend Structure
+* PostgreSQL-Ready Configuration
 
-- Login page
-- Dashboard
-- Health score/recommendations
-- Simulator output
-- Goal planner
+---
 
-## Recruiter Talking Points
+## Future Enhancements
 
-- Full-stack app with authentication, protected routes, database models, and API documentation
-- FinTech logic beyond CRUD: score, forecast, simulation, and explainability
-- DeepTech positioning without paid APIs or hidden black boxes
-- Clean architecture that separates UI, API routes, schemas, ML, and finance rules
+* Bank Statement Upload
+* AI-powered Transaction Categorization
+* Credit Risk Prediction
+* Investment Portfolio Analysis
+* Real-Time Financial Forecasting
+* LLM-powered Financial Advisor
+* Cloud Deployment (AWS/GCP/Azure)
 
+---
+
+## Learning Outcomes
+
+This project provided hands-on experience in:
+
+* Full Stack Development
+* REST API Design
+* Authentication & Authorization
+* Database Modeling
+* Financial Analytics
+* Data Visualization
+* Software Architecture
+* FinTech Product Development
+* Backend Development with FastAPI
+* Frontend Development with React
+
+---
+
+## Author
+
+Dheera Dyapa
+
+GitHub:
+https://github.com/dheeraaaa
+
+LinkedIn:
+https://www.linkedin.com/in/dheera-dyapa/
+
+---
+
+## License
+
+This project is developed for educational and portfolio purposes.
